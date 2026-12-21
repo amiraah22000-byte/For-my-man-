@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Always for you</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ebe8ed;--bg2:#f6f4f7;--ink:#3b2d38;--mute:#6f5f6b;--rose:#c93d72;--pink:#ff9ec4;--line:rgba(201,61,114,.28);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:radial-gradient(70% 45% at 90% 4%,rgba(255,158,196,.5),transparent 70%) fixed,radial-gradient(60% 40% at 0% 65%,rgba(255,158,196,.3),transparent 70%) fixed,linear-gradient(var(--bg2),var(--bg)) fixed;color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:40}
+main{max-width:640px;margin:0 auto;padding:0 22px 64px}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+.hero p.to{font:italic 500 25px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--rose);margin:0 0 6px}
+.hero p.to::after{content:" ♥"}
+h1{font:italic 600 clamp(52px,16vw,96px)/.95 "Cormorant Garamond",Georgia,serif;margin:0 0 28px;letter-spacing:-.01em;background:linear-gradient(100deg,#b5305f,var(--rose) 50%,#f0679a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.since{align-self:flex-start;border:1px solid var(--rose);color:var(--rose);border-radius:999px;padding:4px 14px;font-size:15px;margin:0 0 18px}
+.count{display:flex;gap:10px;margin:0 0 10px}
+.count div{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:14px;padding:12px 4px 8px;text-align:center}
+.count b{display:block;font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--rose)}
+.count span{font-size:13px;color:var(--mute)}
+.sub{color:var(--mute);margin:0 0 26px}
+button,a.btn{font:500 16px Figtree,system-ui,sans-serif;cursor:pointer;border:0;border-radius:999px;padding:14px 26px;background:var(--rose);color:#fff;text-decoration:none;display:inline-block}
+button:focus-visible,a.btn:focus-visible,input:focus-visible,audio:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:active{transform:scale(.97)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font:italic 600 34px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 16px;color:var(--ink)}
+h2::before{content:"♥ ";color:var(--pink);font-size:.6em;vertical-align:.25em}
+.letter p{font:500 21px/1.55 "Cormorant Garamond",Georgia,serif;margin:0 0 16px}
+.wishes{display:grid;gap:10px}
+.wishes button{background:rgba(255,255,255,.55);color:var(--ink);border:1px solid var(--line);border-radius:14px;text-align:left;padding:16px 18px;width:100%;transition:background .25s}
+.wishes button[aria-expanded=true]{background:rgba(255,158,196,.28);border-color:var(--rose)}
+.wishes strong{display:block;font:italic 600 22px/1.2 "Cormorant Garamond",Georgia,serif}
+.wishes em{display:none;font-style:normal;color:var(--mute);margin-top:6px}
+.wishes button[aria-expanded=true] em{display:block}
+.file{font:inherit;color:var(--mute);max-width:100%}
+footer{text-align:center;color:var(--mute);padding-top:30px;font-size:15px}
+main{position:relative;z-index:1}
+.gate,.ny{position:fixed;top:0;right:0;bottom:0;left:0;display:-webkit-flex;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(80% 50% at 50% 30%,rgba(255,158,196,.55),transparent 70%),var(--bg2)}
+.gate{z-index:30}.ny{z-index:20}
+.gate[hidden],.ny[hidden]{display:none}
+.gate p,.ny p{font:italic 600 clamp(32px,9vw,56px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--rose);margin:0 0 26px;max-width:520px}
+.hearts{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts i{position:absolute;bottom:-30px;color:var(--pink);font-style:normal;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards button{min-height:116px;border-radius:16px;background:rgba(255,255,255,.6);color:var(--ink);border:1px solid var(--line);padding:14px;font:italic 600 22px/1.25 "Cormorant Garamond",Georgia,serif;transition:background .25s}
+.cards button[aria-pressed=true]{background:rgba(255,158,196,.35);border-color:var(--rose);font:500 16px/1.4 Figtree,system-ui,sans-serif}
+.tl{list-style:none;margin:0;padding:0 0 0 24px;border-left:2px solid var(--pink)}
+.tl li{position:relative;margin:0 0 22px}
+.tl li::before{content:"♥";position:absolute;left:-35px;top:0;color:var(--rose);background:var(--bg2);font-size:16px}
+.tl b{font:italic 600 26px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--rose);display:block}
+.ask{text-align:center}
+#mus{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;width:48px;height:48px;padding:0;border-radius:50%;font-size:20px;box-shadow:0 4px 14px rgba(201,61,114,.35)}
+#mus[hidden]{display:none}
+#mus[aria-pressed=false]{background:#fff;color:var(--rose);border:1px solid var(--rose)}
+.ask .row{height:70px}
+.ask button{margin:6px}
+.ask #no{background:#fff;color:var(--rose);border:1px solid var(--rose);transition:transform .2s}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1{color:var(--rose);background:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.hearts{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<audio id="bgm" src="Ed%20Sheeran-Perfect%20(Lyrics)_256k.mp3" loop preload="auto"></audio>
+
+<button id="mus" type="button" hidden aria-pressed="false" aria-label="Music on or off">♪</button>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<div class="gate" id="gate" role="dialog" aria-label="Open your surprise">
+<p>Before the year ends, I have something for you, 7yatii.</p>
+<button id="open">Open</button>
+</div>
+
+<div class="ny" id="ny" hidden>
+<p>Happy New Year, 7yatii. Here’s to us, 2027.</p>
+<button id="nyc">Continue</button>
+</div>
+
+<main>
+  <div class="hero">
+    <p class="to">For Eslam, my whole world</p>
+    <span class="since">Together since 2023</span>
+    <h1>Always for you</h1>
+    <p class="to" style="margin:-10px 0 22px">Happy New Year 2027</p>
+    <div class="count" id="count">
+      <div><b id="d">0</b><span>days</span></div>
+      <div><b id="h">0</b><span>hours</span></div>
+      <div><b id="m">0</b><span>minutes</span></div>
+      <div><b id="s">0</b><span>seconds</span></div>
+    </div>
+    <p class="sub" id="sub">until we begin another year together, my baby.</p>
+    <div><button id="wish">Make a wish, 7yatii</button></div>
+  </div>
+
+  <section class="letter">
+    <h2>What I want you to know</h2>
+    <p>My whole world, since 2023 you have been my calm on loud days and my reason to laugh on tired ones.</p>
+    <p>We have shared 2023, 2024, 2025 and 2026, and I want every new year after them next to you, holding your hand.</p>
+    <p>Thank you for choosing me, again and again. I love you, 7yatii.</p>
+  </section>
+
+  <section>
+    <h2>Why I love you</h2>
+    <p class="sub">Tap each one, my whole world.</p>
+    <div class="cards">
+      <button aria-pressed="false" data-f="You feel like home" data-b="I stopped looking the day I found you.">You feel like home</button>
+      <button aria-pressed="false" data-f="The way you look at me" data-b="Like I’m the only person in the room.">The way you look at me</button>
+      <button aria-pressed="false" data-f="Our little habits" data-b="The small things only we understand.">Our little habits</button>
+      <button aria-pressed="false" data-f="If I could choose again" data-b="I would choose you, my baby.">If I could choose again</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Our story</h2>
+    <ul class="tl">
+      <li><b>2023</b>Our story began, and I didn’t know yet it would become my whole life.</li>
+      <li><b>2024</b>Ordinary days with you turned into my favorite ones.</li>
+      <li><b>2025</b>More laughs, more trust, more us.</li>
+      <li><b>2026</b>Another year beside you, and I would choose it again.</li>
+      <li><b>2027</b>Hand in hand, and this is only the start.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>My wishes for us in 2027</h2>
+    <div class="wishes">
+      <button aria-expanded="false"><strong>More slow mornings</strong><em>Coffee, no alarms, and nowhere to be but with you, my baby.</em></button>
+      <button aria-expanded="false"><strong>One new place together</strong><em>Somewhere neither of us has been, just to get lost with you, 7yatii.</em></button>
+      <button aria-expanded="false"><strong>Louder laughter</strong><em>The kind that makes us forget what was so funny.</em></button>
+      <button aria-expanded="false"><strong>Every dream, backed</strong><em>I’ll be in your corner for every plan you make, my whole world.</em></button>
+      <button aria-expanded="false"><strong>More of us</strong><em>Same love, deeper every day.</em></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open when…</h2>
+    <div class="wishes">
+      <button aria-expanded="false"><strong>✉ Open when you miss me</strong><em>Close your eyes and feel my arms around you. I carry you in my heart wherever I go, my baby.</em></button>
+      <button aria-expanded="false"><strong>✉ Open when you need a smile</strong><em>Think of our wedding day and the way I looked at you. I would say yes to you a thousand times, 7yatii.</em></button>
+      <button aria-expanded="false"><strong>✉ Open when you can’t sleep</strong><em>Rest your head on my heart, my whole world. It beats only for you, and it will sing you to sleep.</em></button>
+      <button aria-expanded="false"><strong>✉ Open when you want a kiss</strong><em>Here is one on your forehead, one on your hand, and one forever on your heart, 7yatii.</em></button>
+    </div>
+  </section>
+
+  <section>
+    <figure style="margin:0">
+      <img src="Snapchat-1139932240.jpg" alt="Two hands held together, wearing gold rings and a bracelet" loading="lazy" style="display:block;width:100%;max-width:380px;max-height:75vh;object-fit:cover;margin:0 auto;border-radius:18px;border:2px solid var(--pink)">
+      <figcaption style="font:italic 500 24px/1.4 'Cormorant Garamond',Georgia,serif;text-align:center;color:var(--rose);margin-top:16px">Hand in hand, you and me, tonight, tomorrow, forever 💗💫</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Our wedding day</h2>
+    <p class="sub">The day I said yes to forever with you, my baby.</p>
+    <video src="2026-09-18-005753701.mp4" controls playsinline preload="metadata" aria-label="Our wedding video" style="display:block;width:100%;max-width:380px;max-height:75vh;margin:0 auto;border-radius:18px;border:2px solid var(--pink);background:#000"></video>
+  </section>
+
+  <section>
+    <h2>Our song</h2>
+    <p class="sub">“Thinking Out Loud” by Ed Sheeran, 7yatii. This one is ours.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Thinking+Out+Loud+Ed+Sheeran">Play on YouTube</a>
+  </section>
+
+  <section class="ask">
+    <h2>One last question</h2>
+    <p class="sub">Will you be my forever, again and again, my whole world?</p>
+    <div class="row"><button id="yes">Yes, always</button></div>
+    <p id="ans" style="font:italic 600 26px 'Cormorant Garamond',Georgia,serif;color:var(--rose);margin:0"></p>
+  </section>
+
+  <footer>Always yours, 7yatii.</footer>
+</main>
+
+<script>
+(function(){
+  var target=new Date(2027,0,1,0,0,0).getTime();
+  var $=function(i){return document.getElementById(i)};
+  function tick(){
+    var t=target-Date.now();
+    if(t<=0){$('count').style.display='none';$('sub').textContent='It’s a new year, my baby, and I’m so glad it’s ours.';setTimeout(showNY,300);return}
+    $('d').textContent=Math.floor(t/864e5);
+    $('h').textContent=Math.floor(t%864e5/36e5);
+    $('m').textContent=Math.floor(t%36e5/6e4);
+    $('s').textContent=Math.floor(t%6e4/1e3);
+  }
+  tick();setInterval(tick,1000);
+
+  document.querySelectorAll('.wishes button').forEach(function(b){b.onclick=function(){
+    var o=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',o?'false':'true');
+    if(!o)burst(innerWidth/2,innerHeight*.4,14);
+  }});
+
+  var cv=$('fx'),cx=cv.getContext('2d'),P=[],run=false;
+  function size(){var r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}
+  size();addEventListener('resize',size);
+  var cols=['#ff6fa5','#c93d72','#ff9ec4','#e0507f'];
+  function burst(x,y,n){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    for(var i=0;i<n*3;i++){var a=Math.random()*6.283,v=1+Math.random()*4;
+      P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:cols[i%4]})}
+    if(!run){run=true;requestAnimationFrame(loop)}
+  }
+  function loop(){
+    cx.clearRect(0,0,innerWidth,innerHeight);
+    P=P.filter(function(p){return p.l>0});
+    P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l-=.012;
+      cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.font='15px sans-serif';cx.fillText('♥',p.x,p.y)});
+    if(P.length)requestAnimationFrame(loop);else run=false;
+  }
+  function celebrate(n){var k=0;(function go(){burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.35),16);if(++k<n)setTimeout(go,260)})()}
+  var shown=false;
+  function showNY(){if(shown)return;shown=true;$('ny').hidden=false;celebrate(30)}
+  var bgm=$('bgm'),mus=$('mus'),musOn=false;bgm.volume=.3;
+  function startMus(){var p=bgm.play();if(p&&p.catch)p.catch(function(){});musOn=true;mus.setAttribute('aria-pressed','true')}
+  $('open').onclick=function(){$('gate').hidden=true;celebrate(4);mus.hidden=false;startMus()};
+  mus.onclick=function(){if(musOn){bgm.pause();musOn=false;mus.setAttribute('aria-pressed','false')}else startMus()};
+  var vid=document.querySelector('video');
+  vid.onplay=function(){if(musOn)bgm.pause()};
+  vid.onpause=vid.onended=function(){if(musOn){var p=bgm.play();if(p&&p.catch)p.catch(function(){})}};
+  $('nyc').onclick=function(){$('ny').hidden=true};
+  var hb=$('hearts');
+  for(var i=0;i<14;i++){var h=document.createElement('i');h.textContent='♥';h.style.left=(Math.random()*100)+'%';h.style.fontSize=(12+Math.random()*18)+'px';h.style.opacity=.35+Math.random()*.4;h.style.animationDuration=(9+Math.random()*10)+'s';h.style.animationDelay=(-Math.random()*15)+'s';hb.appendChild(h)}
+  document.querySelectorAll('.cards button').forEach(function(b){b.onclick=function(){var p=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',p?'false':'true');b.textContent=p?b.dataset.f:b.dataset.b}});
+  $('yes').onclick=function(){$('ans').textContent='I knew it. I love you, 7yatii.';celebrate(8)};
+  $('wish').onclick=function(){
+    var k=0;(function go(){burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.35),16);if(++k<6)setTimeout(go,260)})();
+  };
+})();
+</script>
+</body>
+</html>
